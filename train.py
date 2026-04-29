@@ -143,6 +143,8 @@ while True:
         writer.add_scalar('loss/train_eval', losses['train'].item(), iter_num)
         writer.add_scalar('loss/val', losses['val'].item(), iter_num)
         writer.add_scalar('lr', lr, iter_num)
+        writer.add_scalar('acc/train_eval', losses['train_acc'], iter_num)
+        writer.add_scalar('acc/val', losses['val_acc'], iter_num)
         if losses['val'] < best_val_loss:
             best_val_loss = losses['val']
         checkpoint = {
